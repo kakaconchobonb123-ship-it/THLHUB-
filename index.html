@@ -7,10 +7,10 @@
     <style>
         :root {
             --bg-primary: #03050b;
-            --bg-surface: rgba(13, 17, 34, 0.9);
-            --bg-surface-strong: rgba(10, 13, 28, 0.96);
-            --bg-inset: rgba(6, 9, 20, 0.88);
-            --border-subtle: rgba(34, 211, 238, 0.22);
+            --bg-surface: rgba(13, 17, 34, 0.92);
+            --bg-surface-strong: rgba(10, 13, 28, 0.97);
+            --bg-inset: rgba(6, 9, 20, 0.9);
+            --border-subtle: rgba(34, 211, 238, 0.24);
             --border-glow: #22d3ee;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
@@ -25,10 +25,10 @@
 
         body.light-mode {
             --bg-primary: #e9f2fb;
-            --bg-surface: rgba(255, 255, 255, 0.94);
-            --bg-surface-strong: rgba(255, 255, 255, 0.98);
-            --bg-inset: rgba(238, 246, 254, 0.95);
-            --border-subtle: rgba(2, 132, 199, 0.24);
+            --bg-surface: rgba(255, 255, 255, 0.95);
+            --bg-surface-strong: rgba(255, 255, 255, 0.99);
+            --bg-inset: rgba(238, 246, 254, 0.96);
+            --border-subtle: rgba(2, 132, 199, 0.25);
             --border-glow: #0284c7;
             --text-primary: #0f172a;
             --text-secondary: #475569;
@@ -420,15 +420,15 @@
         body.light-mode .pill-client { color: #0284c7; }
 
         /* =========================================================
-           MENU CÔNG NGHỆ HUD COMMAND DOCK (CO GIÃN MỌI MÀN HÌNH)
+           MENU CÔNG NGHỆ HUD COMMAND DOCK MỚI (TIỆN DỤNG & DỄ DÙNG)
            ========================================================= */
         .menu-command-dock {
             width: var(--container-width);
-            background: linear-gradient(150deg, rgba(13, 18, 36, 0.94), rgba(8, 12, 26, 0.98));
+            background: linear-gradient(150deg, rgba(13, 18, 36, 0.95), rgba(8, 12, 26, 0.98));
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border-subtle);
-            border-radius: clamp(16px, 2.5vw, 20px);
+            border-radius: clamp(16px, 2.5vw, 22px);
             padding: clamp(12px, 2.2vw, 18px);
             margin-bottom: 16px;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -445,19 +445,76 @@
             box-shadow: 0 12px 28px rgba(2, 132, 199, 0.11);
         }
 
+        /* Hàng 0: Chuyển nhanh game + Tiện ích */
+        .dock-quick-games {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .game-switcher-group {
+            display: inline-flex;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 13px;
+            background: var(--bg-inset);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            flex-wrap: wrap;
+        }
+        body.light-mode .game-switcher-group { border-color: #cfe2f5; }
+
+        .game-pill-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .game-pill-btn:hover { color: var(--text-primary); }
+        .game-pill-btn.active {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #ffffff;
+            border-color: rgba(165, 243, 252, 0.65);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .dock-utility-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Hàng 1: Tìm kiếm + Xóa nhanh + Sắp xếp + Reset */
         .dock-top-row {
             display: grid;
-            grid-template-columns: 1fr auto auto auto;
+            grid-template-columns: 1fr auto auto;
             gap: 10px;
             align-items: center;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-width: 0;
         }
 
         .search-box {
             width: 100%;
             min-width: 0;
-            padding: 12px 16px;
+            padding: 12px 38px 12px 16px;
             background: var(--bg-inset);
-            border: 1px solid rgba(34, 211, 238, 0.32);
+            border: 1px solid rgba(34, 211, 238, 0.34);
             border-radius: 12px;
             color: var(--text-primary);
             font-size: 14px;
@@ -470,10 +527,29 @@
             box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
         }
 
+        .search-clear-btn {
+            position: absolute;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(148, 163, 184, 0.18);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear-btn.visible { display: inline-flex; }
+        .search-clear-btn:hover { background: rgba(244, 63, 94, 0.28); color: #fb7185; }
+
         .sort-select {
             padding: 12px 14px;
             background: var(--bg-inset);
-            border: 1px solid rgba(59, 130, 246, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.42);
             border-radius: 12px;
             color: var(--text-primary);
             font-size: 13px;
@@ -486,7 +562,7 @@
         .reset-filter-btn {
             background: rgba(251, 191, 36, 0.12);
             color: #fbbf24;
-            border: 1px solid rgba(251, 191, 36, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.42);
             padding: 12px 14px;
             border-radius: 12px;
             font-weight: 700;
@@ -505,94 +581,6 @@
             background: #fffbeb;
             color: #d97706;
             border-color: #fcd34d;
-        }
-
-        /* DROPDOWN CHỌN GAME */
-        .game-dropdown-wrapper {
-            position: relative;
-            z-index: 950;
-        }
-        .game-select-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #172554, #1e3a8a);
-            color: #22d3ee;
-            border: 1px solid rgba(34, 211, 238, 0.48);
-            padding: 12px 18px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 13.5px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            white-space: nowrap;
-            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-            user-select: none;
-        }
-        .game-select-btn .arrow-icon {
-            display: inline-block;
-            transition: transform 0.26s ease;
-        }
-        .game-select-btn.open .arrow-icon { transform: rotate(180deg); }
-        body.light-mode .game-select-btn {
-            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
-            color: #0284c7;
-            border-color: #7dd3fc;
-        }
-        .game-select-btn:hover {
-            transform: translate3d(0, -2px, 0);
-            background: linear-gradient(135deg, #0284c7, #2563eb);
-            color: #ffffff;
-        }
-
-        .game-dropdown-menu {
-            position: absolute;
-            right: 0;
-            top: calc(100% + 8px);
-            background: #0f172a;
-            border: 1.5px solid #22d3ee;
-            border-radius: 13px;
-            min-width: 220px;
-            width: 100%;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.88);
-            z-index: 999;
-            overflow: hidden;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: translate3d(0, -6px, 0);
-            transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s ease;
-        }
-        body.light-mode .game-dropdown-menu {
-            background: #ffffff;
-            border-color: #0284c7;
-            box-shadow: 0 14px 28px rgba(2, 132, 199, 0.2);
-        }
-        .game-dropdown-menu.show {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translate3d(0, 0, 0);
-        }
-        .game-option {
-            padding: 12px 16px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-primary);
-            cursor: pointer;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: background 0.18s ease, padding-left 0.2s ease;
-        }
-        .game-option:last-child { border-bottom: none; }
-        body.light-mode .game-option { border-bottom-color: #eef4fa; }
-        .game-option:hover {
-            background: linear-gradient(90deg, #0284c7, #2563eb);
-            color: #ffffff;
-            padding-left: 20px;
         }
 
         /* HÀNG 2: DANH MỤC + LỌC TAG TRƯỢT MƯỢT */
@@ -737,9 +725,7 @@
             margin-bottom: 28px;
         }
 
-        /* =========================================================
-           CARD ITEM CÔNG NGHỆ + LÓE SÁNG NÉT & MƯỢT NHẸ GPU
-           ========================================================= */
+        /* CARD ITEM CÔNG NGHỆ + LÓE SÁNG NÉT & MƯỢT NHẸ GPU */
         .script-card {
             background: linear-gradient(155deg, rgba(16, 23, 44, 0.94), rgba(9, 13, 27, 0.98));
             border-radius: 17px;
@@ -779,7 +765,6 @@
                 0 0 16px rgba(2, 132, 199, 0.24);
         }
 
-        /* Tia lóe chéo sắc nét trên mỗi ô (dùng transform GPU nhẹ) */
         .script-card::before {
             content: '';
             position: absolute;
@@ -814,7 +799,6 @@
             100% { transform: translate3d(320%, 0, 0) skewX(-20deg); }
         }
 
-        /* Viền lóe cạnh trên cho nét công nghệ */
         .script-card::after {
             content: '';
             position: absolute;
@@ -832,7 +816,6 @@
             background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.85), transparent);
         }
 
-        /* HUY HIỆU LƯỢT TRUY CẬP Ở GÓC TRÊN BÊN TRÁI */
         .card-views-badge {
             position: absolute;
             top: 12px;
@@ -1152,7 +1135,6 @@
             text-decoration: none;
         }
 
-        /* NÚT CUỘN NHANH LÊN ĐẦU TRANG */
         .scroll-top-btn {
             position: fixed;
             right: 18px;
@@ -1232,10 +1214,9 @@
         }
         body.light-mode .toast-notice { background: #ffffff; }
 
-        /* RESPONSIVE THEO KÍCH CỠ TỪNG MÁY */
         @media (max-width: 900px) {
             .dock-top-row { grid-template-columns: 1fr auto; }
-            .search-box, .game-dropdown-wrapper { grid-column: 1 / -1; }
+            .search-input-wrap { grid-column: 1 / -1; }
             .dock-bottom-row { flex-direction: column; align-items: stretch; }
             .category-tabs { width: 100%; justify-content: space-between; }
             .cat-btn { flex: 1; text-align: center; padding: 9px 10px; }
@@ -1246,8 +1227,8 @@
         @media (max-width: 600px) {
             .header-banner { flex-direction: column-reverse; align-items: flex-start; }
             .header-side-art { width: 84px; height: 84px; border-radius: 16px; }
-            .dock-top-row { grid-template-columns: 1fr auto; }
-            .sort-select { width: 100%; }
+            .game-switcher-group { width: 100%; }
+            .game-pill-btn { flex: 1; justify-content: center; }
             .cards-grid {
                 grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr));
                 gap: 12px;
@@ -1310,7 +1291,7 @@
         <!-- BANNER CHÍNH -->
         <div class="header-banner fade-menu" style="animation-delay: 0.04s;">
             <div class="header-left">
-                <div class="brand-title">THL HUB HACK · V4.0 TECH</div>
+                <div class="brand-title">THL HUB HACK · V4.2 TECH</div>
                 <h1 class="main-heading">Kho chia sẻ Script &amp; Hack RBLX</h1>
                 <p class="sub-heading">Tất cả Script - Hack đã được ad kiểm chứng an toàn tuyệt đối!</p>
                 <div class="stats-row">
@@ -1335,36 +1316,41 @@
             </div>
         </div>
 
-        <!-- MENU ĐIỀU KHIỂN CÔNG NGHỆ CO GIÃN THEO KÍCH CỠ MÁY -->
+        <!-- MENU ĐIỀU KHIỂN CÔNG NGHỆ MỚI: CHỌN GAME NHANH + TÌM KIẾM + LỌC TAG -->
         <div class="menu-command-dock fade-menu" style="animation-delay: 0.1s;">
+            <div class="dock-quick-games">
+                <div class="game-switcher-group" role="tablist" aria-label="Chọn game">
+                    <button type="button" class="game-pill-btn active" id="pillGameEgg" onclick="selectGame('Steal an Egg')">
+                        🥚 Steal an Egg
+                    </button>
+                    <button type="button" class="game-pill-btn" id="pillGameBlox" onclick="selectGame('Blox Fruit')">
+                        ⚔️ Blox Fruit
+                    </button>
+                </div>
+
+                <div class="dock-utility-actions">
+                    <button type="button" class="reset-filter-btn" id="resetFilterBtn" onclick="resetAllFilters()" title="Đặt lại tìm kiếm & bộ lọc">
+                        🔄 Reset bộ lọc
+                    </button>
+                </div>
+            </div>
+
             <div class="dock-top-row">
-                <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm tên script, client, tác giả..." oninput="renderData()">
-                
+                <div class="search-input-wrap">
+                    <input
+                        type="text"
+                        class="search-box"
+                        id="searchInput"
+                        placeholder="🔍 Tìm nhanh tên script, client, tác giả hoặc tính năng..."
+                        oninput="onSearchInput()"
+                    >
+                    <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()" title="Xóa từ khóa">✕</button>
+                </div>
+
                 <select class="sort-select" id="sortSelect" onchange="renderData()" title="Sắp xếp">
                     <option value="default">⚡ Mặc định</option>
                     <option value="popular">🔥 Phổ biến nhất</option>
                 </select>
-
-                <button type="button" class="reset-filter-btn" id="resetFilterBtn" onclick="resetAllFilters()" title="Đặt lại tìm kiếm & bộ lọc">
-                    🔄 Reset
-                </button>
-
-                <div class="game-dropdown-wrapper">
-                    <button class="game-select-btn" id="gameSelectBtn" onclick="toggleGameDropdown()">
-                        <span id="currentGameLabel">🎮 Steal an Egg</span>
-                        <span class="arrow-icon">^</span>
-                    </button>
-                    <div class="game-dropdown-menu" id="gameDropdownMenu">
-                        <div class="game-option" onclick="selectGame('Steal an Egg')">
-                            <span>🥚 Steal an Egg</span>
-                            <span id="checkStealEgg">✓</span>
-                        </div>
-                        <div class="game-option" onclick="selectGame('Blox Fruit')">
-                            <span>⚔️ Blox Fruit</span>
-                            <span id="checkBloxFruit"></span>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <div class="dock-bottom-row">
@@ -1533,7 +1519,7 @@
                 baseViews: 985
             },
             { 
-                name: "chưa cập nhập ", 
+                name: "chưa cập nhập", 
                 author: "THLHUB", 
                 tag: "VIP", 
                 tagType: "badge-vip", 
@@ -1553,7 +1539,7 @@
                 baseViews: 870
             },
             { name: "", author: "THLHUB", tag: "HOT", tagType: "badge-hot", img: "IMG_1523.png", desc: "scritp fram sự kiện và mới nhất.", link: "", baseViews: 760 },
-            { name: "scritp tổng hợp v13 chili", author: "THLHUB", tag: "MYTHIC", tagType: "badge-mythic", img: "chilli_v10.png", desc: "cập nhập 3 scritp chat live ghép trứng siêu ngon kèm cả càu sự kiện trứng đầy đủ.", link: "https://link4sub.com/nxtspzzz" },
+            { name: "scritp tổng hợp v13 chili", author: "THLHUB", tag: "MYTHIC", tagType: "badge-mythic", img: "chilli_v10.png", desc: "cập nhập 3 scritp chat live ghép trứng siêu ngon kèm cả càu sự kiện trứng đầy đủ.", link: "https://link4sub.com/nxtspzzz", baseViews: 620 },
             { name: "", author: "THLHUB", tag: "VIP", tagType: "badge-vip", img: "chilli_v10.png", desc: "Đang cập nhật...", link: "" },
             { name: "", author: "THLHUB", tag: "HOT", tagType: "badge-hot", img: "chilli_v10.png", desc: "Đang cập nhật...", link: "" },
             { name: "", author: "THLHUB", tag: "VIP", tagType: "badge-vip", img: "chilli_v10.png", desc: "Đang cập nhật...", link: "" },
@@ -1573,8 +1559,8 @@
                 baseViews: 1340
             },
             { name: "script rubuzx", author: "THLHUB", tag: "VIP", tagType: "badge-vip", img: "IMG_1493.png", desc: "fram cày sự kiện siêu bá khí.", link: "https://link4sub.com/va5atyqn", baseViews: 910 },
-            { name: "sa hub no key ", author: "THLHUB", tag: "HOT", tagType: "badge-hot", img: "IMG_1500.png", desc: "fram sự kiện đầy đủ.", link: "https://link4sub.com/afwyn7bn" },
-            { name: "scritp hop sever ", author: "THLHUB", tag: "MYTHIC", tagType: "badge-mythic", img: "IMG_1512.png", desc: "hop sever fram đầy đủ.", link: "https://link4sub.com/jhj8nkcw" },
+            { name: "sa hub no key", author: "THLHUB", tag: "HOT", tagType: "badge-hot", img: "IMG_1500.png", desc: "fram sự kiện đầy đủ.", link: "https://link4sub.com/afwyn7bn", baseViews: 740 },
+            { name: "scritp hop sever", author: "THLHUB", tag: "MYTHIC", tagType: "badge-mythic", img: "IMG_1512.png", desc: "hop sever fram đầy đủ.", link: "https://link4sub.com/jhj8nkcw", baseViews: 580 },
             { name: "", author: "THLHUB", tag: "VIP", tagType: "badge-vip", img: "image_df00cf.jpg", desc: "Đang cập nhật...", link: "" },
             { name: "", author: "THLHUB", tag: "FREE", tagType: "badge-free", img: "image_df00cf.jpg", desc: "Đang cập nhật...", link: "" },
             { name: "", author: "THLHUB", tag: "HOT", tagType: "badge-hot", img: "image_df00cf.jpg", desc: "Đang cập nhật...", link: "" },
@@ -1585,7 +1571,7 @@
 
         // DANH SÁCH FILE HACK / CLIENT
         let clientsData = [
-            { name: "arceus-x-vng-2746-2.apk", author: deltal team
+            { name: "arceus-x-vng-2746-2.apk", author: "Delta Team", tag: "Android", tagType: "badge-mythic", img: "IMG_1449.jpeg", link: "https://link4sub.com/thlhac", baseViews: 2150 },
             { name: "chưa cập nhập", author: "arceus Team", tag: "Android", tagType: "badge-vip", img: "IMG_1449.jpeg", link: "https://link4sub.com/thlhack", baseViews: 1840 },
             { name: "delta x qt mới nhất", author: "Delta Team", tag: "Android", tagType: "badge-mythic", img: "client_logo.png", link: "https://boostylink.com/ke8ZAYe3", baseViews: 3290 },
             { name: "delta vng mới nhất", author: "Delta Team", tag: "Android", tagType: "badge-vip", img: "client_logo.png", link: "https://boostylink.com/b8DsbtZ5", baseViews: 2780 },
@@ -1641,7 +1627,6 @@
             if (onDone) onDone();
         }
 
-        // NHẬN DIỆN KÍCH CỠ MÀN HÌNH MÁY
         function updateDeviceIndicator() {
             const w = window.innerWidth;
             const label = document.getElementById("viewportLabel");
@@ -1652,7 +1637,6 @@
             label.innerText = `${deviceType} · ${w}PX`;
         }
 
-        // CẬP NHẬT THANH TRƯỢT MENU
         function updateSlidingIndicators() {
             const catContainer = document.getElementById("categoryTabsContainer");
             const activeCatBtn = catContainer ? catContainer.querySelector(".cat-btn.active") : null;
@@ -1673,7 +1657,6 @@
             }
         }
 
-        // PARALLAX NHẸ CHO NỀN
         let mouseTargetX = 0, mouseTargetY = 0;
         let mouseCurrentX = 0, mouseCurrentY = 0;
         let windOffset = 0;
@@ -1699,7 +1682,6 @@
             }
         }, { passive: true });
 
-        // HỆ THỐNG MƯA ĐỎ & TUYẾT RƠI TỐI ƯU HIỆU NĂNG
         let isLightMode = false;
         const canvas = document.getElementById("weatherCanvas");
         const ctx = canvas.getContext("2d", { alpha: true });
@@ -1873,45 +1855,47 @@
             resizeCanvas();
             initParticles();
             updateDeviceIndicator();
+            syncGameButtons();
             renderData();
             requestAnimationFrame(updateSlidingIndicators);
             lastFrameTime = performance.now();
             requestAnimationFrame(animateWeather);
         });
 
-        function toggleGameDropdown() {
-            const menu = document.getElementById("gameDropdownMenu");
-            const btn = document.getElementById("gameSelectBtn");
-            menu.classList.toggle("show");
-            btn.classList.toggle("open");
+        function syncGameButtons() {
+            const eggBtn = document.getElementById("pillGameEgg");
+            const bloxBtn = document.getElementById("pillGameBlox");
+            if (eggBtn) eggBtn.classList.toggle("active", selectedGame === "Steal an Egg");
+            if (bloxBtn) bloxBtn.classList.toggle("active", selectedGame === "Blox Fruit");
         }
 
         function selectGame(gameName) {
             selectedGame = gameName;
-            document.getElementById("currentGameLabel").innerText = "🎮 " + gameName;
-            document.getElementById("checkStealEgg").innerText = gameName === "Steal an Egg" ? "✓" : "";
-            document.getElementById("checkBloxFruit").innerText = gameName === "Blox Fruit" ? "✓" : "";
-            document.getElementById("gameDropdownMenu").classList.remove("show");
-            document.getElementById("gameSelectBtn").classList.remove("open");
+            syncGameButtons();
             renderData();
         }
 
-        window.addEventListener("click", function(event) {
-            if (!event.target.closest('.game-dropdown-wrapper')) {
-                const menu = document.getElementById("gameDropdownMenu");
-                const btn = document.getElementById("gameSelectBtn");
-                if (menu) menu.classList.remove("show");
-                if (btn) btn.classList.remove("open");
+        function onSearchInput() {
+            const input = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("searchClearBtn");
+            if (clearBtn && input) {
+                clearBtn.classList.toggle("visible", input.value.trim().length > 0);
             }
-        });
+            renderData();
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById("searchInput");
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+            onSearchInput();
+        }
 
         window.addEventListener("keydown", function(e) {
             if (e.key === "Escape") {
                 closeModal();
-                const menu = document.getElementById("gameDropdownMenu");
-                const btn = document.getElementById("gameSelectBtn");
-                if (menu) menu.classList.remove("show");
-                if (btn) btn.classList.remove("open");
             }
         });
 
@@ -1934,6 +1918,7 @@
 
         function resetAllFilters() {
             document.getElementById("searchInput").value = "";
+            document.getElementById("searchClearBtn").classList.remove("visible");
             document.getElementById("sortSelect").value = "default";
             currentFilter = 'all';
             currentTagFilter = 'ALL';
@@ -2062,11 +2047,11 @@
                 clientGrid.style.display = "none";
             }
 
-            if (selectedGame === "Blox Fruit" && filteredScripts.length === 0 && currentFilter !== 'client') {
+            if ((visibleScriptCount + visibleClientCount) === 0) {
                 mainArea.innerHTML += `
                     <div style="width:100%; display:flex; justify-content:center; margin-top: 10px;">
                         <div class="empty-notice fade-menu">
-                            ⚠️ <strong>Blox Fruit:</strong> Không tìm thấy script phù hợp hoặc ô chưa điền đủ <code>name</code> và <code>link</code>.
+                            ⚠️ Không tìm thấy mục phù hợp với bộ lọc hiện tại. Bấm <strong>Reset bộ lọc</strong> để xem lại toàn bộ.
                         </div>
                     </div>
                 `;
